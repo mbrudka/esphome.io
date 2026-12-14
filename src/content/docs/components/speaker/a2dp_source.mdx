@@ -15,13 +15,9 @@ speaker:
     id: bluetooth_audio
     slot: 1
     address: "02:23:45:67:89:AB"  # Replace with your receiver's Bluetooth Classic address.
-    num_channels: 2
-    sample_rate: 44100
   - platform: a2dp_source
     id: second_bluetooth_audio
     slot: 2
-    num_channels: 2
-    sample_rate: 44100
 ```
 
 ## Configuration Variables
@@ -167,7 +163,7 @@ Wi-Fi, Bluetooth Classic and BLE share the ESP32 radio. Streaming audio and scan
 increase connection times or packet loss. Test both the audio path and BLE reception with your own receiver and radio
 conditions before relying on the device as a Bluetooth proxy.
 
-## Logging and diagnostics
+## Logging and Diagnostics
 
 A2DP connection and disconnection state changes use the `a2dp_source.connection` tag at `INFO` level. AVRCP negotiation
 and BLE scan coordination use `a2dp_source.avrcp` and `a2dp_source.coexistence` at `DEBUG` level; failures remain at
